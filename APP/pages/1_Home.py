@@ -140,13 +140,13 @@ with wf_col:
 st.markdown('<div class="section-title">👥 Project Team Members</div>', unsafe_allow_html=True)
 
 team_members = [
-    ("Shorouk (شروق)", "Data Cleaning Lead", "Missing values, unknown handling, duplicates, outliers & cleaned dataset."),
-    ("Rawan (روان)", "EDA Lead", "Distributions, response rates by demographics/month, heatmaps & boxplots."),
-    ("Habiba (حبيبة)", "Feature Engineering", "Age brackets and domain-specific engineered features."),
-    ("Amna (آمنة)", "Feature Encoding", "Categorical encoding strategy across job, education, and campaign attributes."),
-    ("Alaa (آلاء)", "Feature Selection", "Correlation, Mutual Information, and Lasso comparison for final feature set."),
-    ("Juwairiyah (جويرية)", "Probability & Hypothesis Testing", "Conditional probabilities P(response | job), Chi-Square, and t-tests."),
-    ("Jannah (جنة)", "PCA & Insight Visualization", "Feature scaling, PCA, explained variance, and presentation coordination."),
+    ("Shorouk", "Data Cleaning Lead", "Missing values, unknown handling, duplicates, outliers & cleaned dataset."),
+    ("Rawan", "EDA Lead", "Distributions, response rates by demographics/month, heatmaps & boxplots."),
+    ("Habiba", "Feature Engineering", "Age brackets and domain-specific engineered features."),
+    ("Amna", "Feature Encoding", "Categorical encoding strategy across job, education, and campaign attributes."),
+    ("Alaa", "Feature Selection", "Correlation, Mutual Information, and Lasso comparison for final feature set."),
+    ("Jowiria", "Probability & Hypothesis Testing", "Conditional probabilities P(response | job), Chi-Square, and t-tests."),
+    ("Ganna", "PCA & Insight Visualization", "Feature scaling, PCA, explained variance, and presentation coordination."),
 ]
 
 cols = st.columns(4, gap="medium")
