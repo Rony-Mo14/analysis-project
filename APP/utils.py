@@ -87,19 +87,19 @@ def render_kpi_card(label: str, value: str, sub: str = "", accent: bool = False)
 
 
 def style_plotly_figure(fig: go.Figure, height: int = 430) -> go.Figure:
-    """Apply consistent white-theme corporate styling to a Plotly figure."""
+    """Apply consistent dark navy glassmorphism styling to a Plotly figure."""
     fig.update_layout(
-        template="plotly_white",
+        template="plotly_dark",
         height=height,
-        paper_bgcolor="#FFFFFF",
-        plot_bgcolor="#FFFFFF",
-        font=dict(family="Inter, Segoe UI, sans-serif", color="#1A2530", size=12),
-        title_font=dict(color=PRIMARY_COLOR, size=16),
+        paper_bgcolor="rgba(19, 27, 46, 0.55)",
+        plot_bgcolor="rgba(11, 16, 32, 0.55)",
+        font=dict(family="Inter, Segoe UI, sans-serif", color="#E2E8F0", size=12),
+        title_font=dict(color="#F8FAFC", size=15),
         margin=dict(l=40, r=25, t=55, b=45),
-        hoverlabel=dict(bgcolor="#FFFFFF", font_size=12, bordercolor=PRIMARY_COLOR),
+        hoverlabel=dict(bgcolor="#11182C", font_size=12, font_color="#F1F5F9", bordercolor="#6366F1"),
     )
-    fig.update_xaxes(showgrid=False, linecolor="#CBD5E1")
-    fig.update_yaxes(gridcolor="#EEF2F6", linecolor="#CBD5E1")
+    fig.update_xaxes(showgrid=False, linecolor="rgba(148, 163, 184, 0.2)")
+    fig.update_yaxes(gridcolor="rgba(148, 163, 184, 0.12)", linecolor="rgba(148, 163, 184, 0.2)")
     return fig
 
 
@@ -332,8 +332,8 @@ def render_sidebar_shell(df: pd.DataFrame | None, pages: list[Any] | None = None
             st.markdown(
                 """
                 <div style="line-height:1.2;">
-                    <div style="font-weight:800; color:#0F4C81; font-size:1.05rem;">Bank Marketing</div>
-                    <div style="font-weight:600; color:#00B894; font-size:0.82rem;">Analytics Platform</div>
+                    <div style="font-weight:800; color:#FFFFFF; font-size:1.05rem;">Bank Marketing</div>
+                    <div style="font-weight:600; color:#34D399; font-size:0.82rem;">Analytics Platform</div>
                 </div>
                 """,
                 unsafe_allow_html=True,
