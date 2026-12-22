@@ -568,23 +568,19 @@ def run_statistical_tests(df: pd.DataFrame) -> pd.DataFrame:
 # ---------------------------------------------------------------------------
 def render_sidebar_shell(df: pd.DataFrame | None) -> None:
     """Render the corporate sidebar branding, dataset summary card, and footer."""
+    if LOGO_PATH.exists():
+        st.logo(str(LOGO_PATH), icon_image=str(LOGO_PATH))
+
     with st.sidebar:
-        col_logo, col_title = st.columns([1, 2.6], vertical_alignment="center")
-        with col_logo:
-            if LOGO_PATH.exists():
-                st.image(str(LOGO_PATH), width=58)
-            else:
-                st.markdown("<div style='font-size:2.2rem;'>🏦</div>", unsafe_allow_html=True)
-        with col_title:
-            st.markdown(
-                """
-                <div style="line-height:1.2;">
-                    <div style="font-weight:800; color:#0F4C81; font-size:1.05rem;">Bank Marketing</div>
-                    <div style="font-weight:600; color:#00B894; font-size:0.82rem;">Analytics Platform</div>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
+        st.markdown(
+            """
+            <div style="line-height:1.25; margin-bottom:0.4rem;">
+                <div style="font-weight:800; color:#0F4C81; font-size:1.05rem;">🏦 Bank Marketing</div>
+                <div style="font-weight:600; color:#00B894; font-size:0.82rem;">Analytics Platform</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
 
         st.markdown("---")
 
