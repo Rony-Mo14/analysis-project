@@ -33,10 +33,11 @@ pages = [
 if utils.find_trained_model() is not None:
     pages.append(st.Page("pages/9_Prediction.py", title="Prediction", icon="🎯"))
 
-nav = st.navigation(pages, position="sidebar")
+# Hide default top navigation so we can place the Logo + Brand block above the nav links
+nav = st.navigation(pages, position="hidden")
 
-# Render corporate sidebar branding, dataset info, and footer
-utils.render_sidebar_shell(df)
+# Render corporate sidebar: Logo + Brand at very top -> Navigation -> Dataset Info -> Footer
+utils.render_sidebar_shell(df, pages=pages)
 
 # Run selected page
 nav.run()
