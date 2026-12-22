@@ -45,17 +45,264 @@ MONTH_ORDER = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "o
 DAY_ORDER = ["mon", "tue", "wed", "thu", "fri"]
 
 
-CSS_PATH = APP_DIR / "visual.css"
-
-
 # ---------------------------------------------------------------------------
 # Custom CSS & Theme Helpers
 # ---------------------------------------------------------------------------
 def inject_custom_css() -> None:
-    """Load the external visual.css stylesheet into the Streamlit application."""
-    if CSS_PATH.exists():
-        css_text = CSS_PATH.read_text(encoding="utf-8")
-        st.markdown(f"<style>{css_text}</style>", unsafe_allow_html=True)
+    """Inject modern corporate banking dashboard CSS into the Streamlit app."""
+    st.markdown(
+        """
+        <style>
+        /* Global layout & typography */
+        .stApp {
+            background-color: #FFFFFF;
+            color: #1A2530;
+        }
+        .block-container {
+            padding-top: 2rem;
+            padding-bottom: 3rem;
+            max-width: 1380px;
+        }
+
+        /* Sidebar styling */
+        section[data-testid="stSidebar"] {
+            background-color: #F7F9FC;
+            border-right: 1px solid #E2E8F0;
+        }
+        section[data-testid="stSidebar"] .stMarkdown h1,
+        section[data-testid="stSidebar"] .stMarkdown h2,
+        section[data-testid="stSidebar"] .stMarkdown h3 {
+            color: #0F4C81;
+        }
+
+        /* Hero banner */
+        .hero-banner {
+            background: linear-gradient(135deg, #0F4C81 0%, #1565A0 65%, #00B894 100%);
+            color: #FFFFFF;
+            padding: 2rem 2.4rem;
+            border-radius: 16px;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 8px 24px rgba(15, 76, 129, 0.16);
+        }
+        .hero-banner h1 {
+            color: #FFFFFF !important;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0 0 0.4rem 0;
+            letter-spacing: -0.02em;
+        }
+        .hero-banner p {
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 1.05rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Page header */
+        .page-header {
+            border-left: 5px solid #0F4C81;
+            padding: 0.35rem 0 0.35rem 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .page-header h1 {
+            color: #0F4C81;
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        .page-header p {
+            color: #64748B;
+            font-size: 0.98rem;
+            margin: 0.25rem 0 0 0;
+        }
+
+        /* KPI cards */
+        .kpi-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-top: 4px solid #0F4C81;
+            border-radius: 14px;
+            padding: 1.2rem 1.3rem;
+            box-shadow: 0 4px 14px rgba(15, 76, 129, 0.06);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            height: 100%;
+        }
+        .kpi-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 76, 129, 0.12);
+        }
+        .kpi-card.accent {
+            border-top-color: #00B894;
+        }
+        .kpi-label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748B;
+            margin-bottom: 0.45rem;
+        }
+        .kpi-value {
+            font-size: 1.85rem;
+            font-weight: 700;
+            color: #0F4C81;
+            line-height: 1.15;
+        }
+        .kpi-card.accent .kpi-value {
+            color: #00B894;
+        }
+        .kpi-sub {
+            font-size: 0.8rem;
+            color: #64748B;
+            margin-top: 0.35rem;
+        }
+
+        /* Content & insight cards */
+        .info-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 1.35rem 1.5rem;
+            box-shadow: 0 3px 12px rgba(15, 76, 129, 0.06);
+            margin-bottom: 1rem;
+            height: 100%;
+        }
+        .info-card h3 {
+            color: #0F4C81;
+            font-size: 1.12rem;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 0.55rem;
+        }
+        .info-card p {
+            color: #334155;
+            font-size: 0.94rem;
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .insight-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-left: 5px solid #00B894;
+            border-radius: 14px;
+            padding: 1.35rem 1.5rem;
+            box-shadow: 0 4px 14px rgba(15, 76, 129, 0.06);
+            margin-bottom: 1rem;
+            height: 100%;
+        }
+        .insight-card.navy {
+            border-left-color: #0F4C81;
+        }
+        .insight-icon {
+            font-size: 1.65rem;
+            margin-bottom: 0.45rem;
+        }
+        .insight-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #0F4C81;
+            margin-bottom: 0.45rem;
+        }
+        .insight-metric {
+            display: inline-block;
+            background: #E6F8F3;
+            color: #00876C;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            margin-bottom: 0.65rem;
+        }
+        .insight-desc {
+            font-size: 0.92rem;
+            color: #334155;
+            line-height: 1.58;
+        }
+
+        /* Sidebar info card */
+        .sidebar-meta-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 0.9rem 1rem;
+            margin-top: 0.75rem;
+            box-shadow: 0 2px 8px rgba(15, 76, 129, 0.05);
+            font-size: 0.85rem;
+        }
+        .sidebar-meta-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.25rem 0;
+            border-bottom: 1px dashed #EDF2F7;
+        }
+        .sidebar-meta-row:last-child {
+            border-bottom: none;
+        }
+        .sidebar-footer {
+            font-size: 0.78rem;
+            color: #64748B;
+            text-align: center;
+            margin-top: 1.2rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        /* Team member badge */
+        .team-card {
+            background: #F7F9FC;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 0.95rem 1.1rem;
+            margin-bottom: 0.75rem;
+        }
+        .team-name {
+            font-weight: 700;
+            color: #0F4C81;
+            font-size: 1rem;
+        }
+        .team-role {
+            font-size: 0.84rem;
+            color: #00876C;
+            font-weight: 600;
+            margin-top: 0.15rem;
+        }
+        .team-desc {
+            font-size: 0.82rem;
+            color: #64748B;
+            margin-top: 0.25rem;
+        }
+
+        /* Section title */
+        .section-title {
+            color: #0F4C81;
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin: 1.5rem 0 0.85rem 0;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid #EDF2F7;
+        }
+
+        /* Pill badge */
+        .status-badge {
+            display: inline-block;
+            padding: 0.22rem 0.65rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .badge-sig {
+            background: #E6F8F3;
+            color: #00876C;
+        }
+        .badge-ns {
+            background: #F1F5F9;
+            color: #475569;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def render_page_header(title: str, subtitle: str) -> None:
