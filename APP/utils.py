@@ -354,14 +354,18 @@ def style_plotly_figure(fig: go.Figure, height: int = 430) -> go.Figure:
 # Data Loading & Feature Helpers
 # ---------------------------------------------------------------------------
 @st.cache_data(show_spinner="Loading cleaned Bank Marketing dataset...")
+def _read_csv_cached(path_str: str, mtime: float) -> pd.DataFrame:
+    """Read and cache the cleaned CSV keyed by path and modification time."""
+    return pd.read_csv(path_str)
+
+
 def load_dataset(path: str | Path = DATA_PATH) -> pd.DataFrame | None:
     """Load the pre-cleaned Bank Marketing dataset without duplicating preprocessing."""
     csv_path = Path(path)
     if not csv_path.exists():
         return None
     try:
-        df = pd.read_csv(csv_path)
-        return df
+        return _read_csv_cached(str(csv_path), csv_path.stat().st_mtime)
     except Exception:
         return None
 
