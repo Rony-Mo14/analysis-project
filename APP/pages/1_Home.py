@@ -10,14 +10,15 @@ import utils
 df = utils.require_dataset()
 target = utils.get_target_series(df)
 
-# Hero Banner
+# Executive Header
 st.markdown(
     """
-    <div class="hero-banner">
-        <h1>🏦 Bank Marketing Analytics Dashboard</h1>
+    <div class="exec-header">
+        <div class="exec-eyebrow">Retail Banking · Campaign Intelligence</div>
+        <h1>Bank Marketing Analytics Dashboard</h1>
         <p>
-            Enterprise campaign intelligence platform analyzing customer demographics, contact channels,
-            macroeconomic indicators, and term deposit subscription drivers across the retail banking portfolio.
+            Internal analytics platform evaluating term deposit campaign performance, customer demographics,
+            outreach channels, and macroeconomic conversion drivers across the retail portfolio.
         </p>
     </div>
     """,
