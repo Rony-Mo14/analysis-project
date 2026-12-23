@@ -33,42 +33,42 @@ camp_high = float(target[df["campaign"] > 5].mean() * 100) if "campaign" in df.c
 
 insights = [
     (
-        "🔁",
+        "repeat",
         "Previous Contact Dramatically Boosts Acceptance",
         f"{prev_yes_rate:.1f}% vs {prev_no_rate:.1f}% Response Rate",
         "Customers who were contacted in an earlier campaign convert at a dramatically higher rate than cold leads. Warm follow-ups build trust and familiarity with the bank's term deposit offerings.",
         False,
     ),
     (
-        "⏱️",
+        "clock",
         "Longer Call Duration Signals Strong Buying Intent",
         f"{dur_yes:.0f}s vs {dur_no:.0f}s Avg Call Length",
         "Subscribers stay on the phone more than twice as long as non-subscribers. While duration is only known after a call ends, it confirms that consultative, unhurried conversations drive conversions.",
         True,
     ),
     (
-        "👔",
+        "briefcase",
         "High-Responding Customer Occupations",
         f"{top_job_1.title()} ({top_job_1_rate:.1f}%) & {top_job_2.title()} ({top_job_2_rate:.1f}%)",
         "Subscription rates vary sharply by occupation. Students and retired customers exhibit the highest acceptance rates, indicating strong appetite for low-risk, fixed-return savings products.",
         False,
     ),
     (
-        "📱",
+        "phone",
         "Cellular Outreach Outperforms Landline Telephone",
         f"{cell_rate:.1f}% vs {tel_rate:.1f}% Conversion",
         "Direct mobile/cellular outreach yields nearly triple the conversion rate of traditional landline calls, making channel prioritization an immediate quick win for call centers.",
         True,
     ),
     (
-        "🏆",
+        "award",
         "Prior Campaign Success Is the Strongest Loyalty Signal",
         f"{pout_succ:.1f}% Repeat Conversion",
         "Customers whose previous campaign outcome was marked 'success' convert at an exceptional rate. Retaining and cross-selling to proven responders is far more cost-effective than cold acquisition.",
         False,
     ),
     (
-        "📉",
+        "shield",
         "Contact Fatigue Erodes Conversion After 3–5 Calls",
         f"{camp_low:.1f}% (≤3 calls) vs {camp_high:.1f}% (>5 calls)",
         "Repeatedly calling the same prospect produces diminishing returns and risks customer frustration. Capping outreach attempts frees agent capacity for higher-propensity leads.",
@@ -76,18 +76,21 @@ insights = [
     ),
 ]
 
-st.markdown('<div class="section-title">🔎 Core Analytical Insights</div>', unsafe_allow_html=True)
+st.markdown(
+    f'<div class="section-title">{utils.svg_icon("trend", 20)} Core Analytical Insights</div>',
+    unsafe_allow_html=True,
+)
 
 for row_start in range(0, len(insights), 2):
     c1, c2 = st.columns(2, gap="large")
     for col, item in zip((c1, c2), insights[row_start : row_start + 2]):
-        icon, title, metric, desc, is_navy = item
+        icon_name, title, metric, desc, is_navy = item
         card_cls = "insight-card navy" if is_navy else "insight-card"
         with col:
             st.markdown(
                 f"""
                 <div class="{card_cls}">
-                    <div class="insight-icon">{icon}</div>
+                    <div class="insight-icon-badge">{utils.svg_icon(icon_name, size=18)}</div>
                     <div class="insight-title">{title}</div>
                     <div class="insight-metric">{metric}</div>
                     <div class="insight-desc">{desc}</div>

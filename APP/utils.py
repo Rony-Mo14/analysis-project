@@ -45,264 +45,41 @@ MONTH_ORDER = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "o
 DAY_ORDER = ["mon", "tue", "wed", "thu", "fri"]
 
 
+CSS_PATH = APP_DIR / "visual.css"
+
+_SVG_ICONS: dict[str, str] = {
+    "bank": '<path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/>',
+    "trend": '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+    "target": '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    "workflow": '<rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9"/><path d="M12 13v2"/>',
+    "users": '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    "repeat": '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+    "clock": '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    "briefcase": '<rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    "phone": '<rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>',
+    "award": '<circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/>',
+    "shield": '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+}
+
+
+def svg_icon(name: str, size: int = 20, color: str = "currentColor") -> str:
+    """Return a crisp inline SVG icon (Lucide stroke style)."""
+    paths = _SVG_ICONS.get(name, _SVG_ICONS["trend"])
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{size}" height="{size}" '
+        f'viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" '
+        f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths}</svg>'
+    )
+
+
 # ---------------------------------------------------------------------------
 # Custom CSS & Theme Helpers
 # ---------------------------------------------------------------------------
 def inject_custom_css() -> None:
-    """Inject modern corporate banking dashboard CSS into the Streamlit app."""
-    st.markdown(
-        """
-        <style>
-        /* Global layout & typography */
-        .stApp {
-            background-color: #FFFFFF;
-            color: #1A2530;
-        }
-        .block-container {
-            padding-top: 2rem;
-            padding-bottom: 3rem;
-            max-width: 1380px;
-        }
-
-        /* Sidebar styling */
-        section[data-testid="stSidebar"] {
-            background-color: #F7F9FC;
-            border-right: 1px solid #E2E8F0;
-        }
-        section[data-testid="stSidebar"] .stMarkdown h1,
-        section[data-testid="stSidebar"] .stMarkdown h2,
-        section[data-testid="stSidebar"] .stMarkdown h3 {
-            color: #0F4C81;
-        }
-
-        /* Hero banner */
-        .hero-banner {
-            background: linear-gradient(135deg, #0F4C81 0%, #1565A0 65%, #00B894 100%);
-            color: #FFFFFF;
-            padding: 2rem 2.4rem;
-            border-radius: 16px;
-            margin-bottom: 1.8rem;
-            box-shadow: 0 8px 24px rgba(15, 76, 129, 0.16);
-        }
-        .hero-banner h1 {
-            color: #FFFFFF !important;
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin: 0 0 0.4rem 0;
-            letter-spacing: -0.02em;
-        }
-        .hero-banner p {
-            color: rgba(255, 255, 255, 0.92);
-            font-size: 1.05rem;
-            margin: 0;
-            line-height: 1.5;
-        }
-
-        /* Page header */
-        .page-header {
-            border-left: 5px solid #0F4C81;
-            padding: 0.35rem 0 0.35rem 1rem;
-            margin-bottom: 1.5rem;
-        }
-        .page-header h1 {
-            color: #0F4C81;
-            font-size: 1.9rem;
-            font-weight: 700;
-            margin: 0;
-        }
-        .page-header p {
-            color: #64748B;
-            font-size: 0.98rem;
-            margin: 0.25rem 0 0 0;
-        }
-
-        /* KPI cards */
-        .kpi-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-top: 4px solid #0F4C81;
-            border-radius: 14px;
-            padding: 1.2rem 1.3rem;
-            box-shadow: 0 4px 14px rgba(15, 76, 129, 0.06);
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
-            height: 100%;
-        }
-        .kpi-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(15, 76, 129, 0.12);
-        }
-        .kpi-card.accent {
-            border-top-color: #00B894;
-        }
-        .kpi-label {
-            font-size: 0.82rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #64748B;
-            margin-bottom: 0.45rem;
-        }
-        .kpi-value {
-            font-size: 1.85rem;
-            font-weight: 700;
-            color: #0F4C81;
-            line-height: 1.15;
-        }
-        .kpi-card.accent .kpi-value {
-            color: #00B894;
-        }
-        .kpi-sub {
-            font-size: 0.8rem;
-            color: #64748B;
-            margin-top: 0.35rem;
-        }
-
-        /* Content & insight cards */
-        .info-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 14px;
-            padding: 1.35rem 1.5rem;
-            box-shadow: 0 3px 12px rgba(15, 76, 129, 0.06);
-            margin-bottom: 1rem;
-            height: 100%;
-        }
-        .info-card h3 {
-            color: #0F4C81;
-            font-size: 1.12rem;
-            font-weight: 700;
-            margin-top: 0;
-            margin-bottom: 0.55rem;
-        }
-        .info-card p {
-            color: #334155;
-            font-size: 0.94rem;
-            line-height: 1.6;
-            margin-bottom: 0;
-        }
-
-        .insight-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-left: 5px solid #00B894;
-            border-radius: 14px;
-            padding: 1.35rem 1.5rem;
-            box-shadow: 0 4px 14px rgba(15, 76, 129, 0.06);
-            margin-bottom: 1rem;
-            height: 100%;
-        }
-        .insight-card.navy {
-            border-left-color: #0F4C81;
-        }
-        .insight-icon {
-            font-size: 1.65rem;
-            margin-bottom: 0.45rem;
-        }
-        .insight-title {
-            font-size: 1.08rem;
-            font-weight: 700;
-            color: #0F4C81;
-            margin-bottom: 0.45rem;
-        }
-        .insight-metric {
-            display: inline-block;
-            background: #E6F8F3;
-            color: #00876C;
-            font-size: 0.82rem;
-            font-weight: 700;
-            padding: 0.22rem 0.65rem;
-            border-radius: 999px;
-            margin-bottom: 0.65rem;
-        }
-        .insight-desc {
-            font-size: 0.92rem;
-            color: #334155;
-            line-height: 1.58;
-        }
-
-        /* Sidebar info card */
-        .sidebar-meta-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 0.9rem 1rem;
-            margin-top: 0.75rem;
-            box-shadow: 0 2px 8px rgba(15, 76, 129, 0.05);
-            font-size: 0.85rem;
-        }
-        .sidebar-meta-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 0.25rem 0;
-            border-bottom: 1px dashed #EDF2F7;
-        }
-        .sidebar-meta-row:last-child {
-            border-bottom: none;
-        }
-        .sidebar-footer {
-            font-size: 0.78rem;
-            color: #64748B;
-            text-align: center;
-            margin-top: 1.2rem;
-            padding-top: 0.8rem;
-            border-top: 1px solid #E2E8F0;
-        }
-
-        /* Team member badge */
-        .team-card {
-            background: #F7F9FC;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 0.95rem 1.1rem;
-            margin-bottom: 0.75rem;
-        }
-        .team-name {
-            font-weight: 700;
-            color: #0F4C81;
-            font-size: 1rem;
-        }
-        .team-role {
-            font-size: 0.84rem;
-            color: #00876C;
-            font-weight: 600;
-            margin-top: 0.15rem;
-        }
-        .team-desc {
-            font-size: 0.82rem;
-            color: #64748B;
-            margin-top: 0.25rem;
-        }
-
-        /* Section title */
-        .section-title {
-            color: #0F4C81;
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin: 1.5rem 0 0.85rem 0;
-            padding-bottom: 0.4rem;
-            border-bottom: 2px solid #EDF2F7;
-        }
-
-        /* Pill badge */
-        .status-badge {
-            display: inline-block;
-            padding: 0.22rem 0.65rem;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 700;
-        }
-        .badge-sig {
-            background: #E6F8F3;
-            color: #00876C;
-        }
-        .badge-ns {
-            background: #F1F5F9;
-            color: #475569;
-        }
-        </style>
-        """,
-        unsafe_allow_html=True,
-    )
+    """Load the external visual.css stylesheet into the Streamlit app."""
+    if CSS_PATH.exists():
+        css_text = CSS_PATH.read_text(encoding="utf-8")
+        st.markdown(f"<style>{css_text}</style>", unsafe_allow_html=True)
 
 
 def render_page_header(title: str, subtitle: str) -> None:

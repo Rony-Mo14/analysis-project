@@ -12,9 +12,12 @@ target = utils.get_target_series(df)
 
 # Hero Banner
 st.markdown(
-    """
+    f"""
     <div class="hero-banner">
-        <h1>🏦 Bank Marketing Analytics Dashboard</h1>
+        <div class="hero-title-row">
+            {utils.svg_icon("bank", size=30, color="#FFFFFF")}
+            <h1>Bank Marketing Analytics Dashboard</h1>
+        </div>
         <p>
             Enterprise campaign intelligence platform analyzing customer demographics, contact channels,
             macroeconomic indicators, and term deposit subscription drivers across the retail banking portfolio.
